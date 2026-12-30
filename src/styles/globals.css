@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 248 250 252;
+  --canvas-elevated: 255 255 255;
+  --ink: 15 23 42;
+  --ink-muted: 100 116 139;
+  --grid-line: 226 232 240;
+
+  /* Ambient gradient stops used behind glass panels */
+  --ambient-1: 224 242 254;
+  --ambient-2: 236 253 245;
+  --ambient-3: 239 246 255;
+}
+
+.dark {
+  --canvas: 11 18 32;
+  --canvas-elevated: 16 26 46;
+  --ink: 248 250 252;
+  --ink-muted: 148 163 184;
+  --grid-line: 30 41 59;
+
+  --ambient-1: 12 30 58;
+  --ambient-2: 8 36 32;
+  --ambient-3: 18 24 58;
+}
+
+* {
+  border-color: rgb(var(--grid-line) / 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ Glassmorphism primitives ============ */
+
+.glass-panel {
+  background: rgb(var(--canvas-elevated) / 0.55);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.5) inset,
+    0 8px 32px -8px rgb(15 23 42 / 0.12);
+}
+
+.dark .glass-panel {
+  background: rgb(var(--canvas-elevated) / 0.45);
+  border: 1px solid rgb(148 163 184 / 0.12);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.05) inset,
+    0 8px 32px -8px rgb(0 0 0 / 0.5);
+}
+
+.glass-panel-strong {
+  background: rgb(var(--canvas-elevated) / 0.75);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.6) inset,
+    0 12px 40px -12px rgb(15 23 42 / 0.16);
+}
+
+.dark .glass-panel-strong {
+  background: rgb(var(--canvas-elevated) / 0.65);
+  border: 1px solid rgb(148 163 184 / 0.16);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 12px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+.glass-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgb(37 99 235 / 0.25);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.5) inset,
+    0 16px 40px -12px rgb(15 23 42 / 0.18);
+}
+
+.dark .glass-hover:hover {
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
+    0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+/* ============ Ambient background ============ */
+
+.ambient-mesh {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgb(var(--ambient-1) / 0.6) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgb(var(--ambient-3) / 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgb(var(--ambient-2) / 0.5) 0%, transparent 50%);
+}
+
+/* ============ Status indicators ============ */
+
+.status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.status-dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  animation: pulseRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ============ Skeleton loading ============ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--grid-line) / 0.5) 0%,
+    rgb(var(--grid-line) / 0.9) 50%,
+    rgb(var(--grid-line) / 0.5) 100%
+  );
+  background-size: 1400px 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* ============ Custom Glass Scrollbars (Global & Utilities) ============ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.6);
+}
+
+/* ============ Leaflet overrides for calm aesthetic ============ */
+
+.leaflet-container {
+  background: rgb(var(--canvas));
+  font-family: var(--font-inter), Inter, sans-serif;
+}
+
+.leaflet-control-attribution {
+  background: rgb(var(--canvas-elevated) / 0.7) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  font-size: 10px !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgb(var(--canvas-elevated) / 0.92);
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px -8px rgb(15 23 42 / 0.2);
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.leaflet-popup-tip {
+  background: rgb(var(--canvas-elevated) / 0.92);
+}
+
+/* ============ Focus visibility ============ */
+
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============ Leaflet map: pulsing markers & zones ============ */
+
+@keyframes mapPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes zonePulse {
+  0%, 100% {
+    fill-opacity: 0.12;
+    stroke-opacity: 0.55;
+  }
+  50% {
+    fill-opacity: 0.22;
+    stroke-opacity: 0.9;
+  }
+}
+
+.emergency-zone-critical {
+  animation: zonePulse 3.2s ease-in-out infinite;
+}
+
+.emergency-zone-warning {
+  animation: zonePulse 4s ease-in-out infinite;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.evacuation-route-open {
+  animation: routeDash 1.6s linear infinite;
+}
+
+.evacuation-route-congested {
+  animation: routeDash 3.2s linear infinite;
+}
+
+/* Map container fills its glass panel without harsh seams */
+.command-map .leaflet-container {
+  border-radius: 1.25rem;
+}
+
+.command-map .leaflet-control-zoom a {
+  background: rgb(var(--canvas-elevated) / 0.85) !important;
+  backdrop-filter: blur(12px);
+  color: rgb(var(--ink)) !important;
+  border: 1px solid rgb(255 255 255 / 0.4) !important;
+}
+
+.dark .command-map .leaflet-control-zoom a {
+  border: 1px solid rgb(148 163 184 / 0.16) !important;
+}
+
+/* ============ Reduced motion ============ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
